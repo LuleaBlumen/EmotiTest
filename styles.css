@@ -1,0 +1,221 @@
+/* =========================================
+   CORE GLOBALS 
+========================================= */
+
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background: #008080;
+  overflow: hidden;
+}
+
+/* =========================================
+   DESKTOP ICONS
+========================================= */
+
+.desktop-icon {
+  position: absolute;
+  left: 16px;
+  width: 110px;
+  height: 120px;
+  text-align: center;
+  user-select: none;
+}
+
+.desktop-icon img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  image-rendering: pixelated;
+}
+
+.desktop-icon > div {
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Icons über CSS-Hintergründe */
+#internetIcon .icon,
+#arcadeIcon .icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+#internetIcon .icon { background-image: url("img/internet.png"); }
+#arcadeIcon  .icon { background-image: url("img/arcade.png"); }
+
+
+/* =========================================
+   FENSTER (WIN98 STYLE)
+========================================= */
+
+.window {
+  position: absolute;
+  background: #c0c0c0;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #808080, -2px -2px 0 #fff;
+  display: none;
+}
+
+.window-header,
+.title-bar {
+  background: linear-gradient(180deg, #000080 0%, #000060 100%);
+  color: white;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-bottom: 2px solid #808080;
+  cursor: move;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window-body {
+  background: #dcdcdc;
+  padding: 8px;
+  height: calc(100% - 32px);
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   TERMINAL WINDOW
+========================================= */
+
+#terminalWindow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 260px;
+  transform: translate(-50%, -50%);
+  background: #c0c0c0;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 #808080, -2px -2px 0 #fff;
+  z-index: 3000;
+  display: none;
+}
+
+#terminalWindow.active { display: block; }
+
+#terminalOutput {
+  flex: 1;
+  overflow-y: auto;
+  background: #000;
+  color: #fff;
+  font-family: "Lucida Console", monospace;
+  font-size: 13px;
+  padding: 6px;
+}
+
+
+/* =========================================
+   TASKBAR & STARTMENÜ
+========================================= */
+
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #c0c0c0;
+  border-top: 1px solid #999;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.start-menu {
+  position: absolute;
+  left: 0;
+  bottom: 32px;
+  background: #c0c0c0;
+  border: 2px solid #000;
+  padding: 6px;
+  box-shadow: 3px 3px #808080;
+}
+
+.hidden { display: none !important; }
+
+
+/* =========================================
+   ANGST / WUT / THEME EFFECTS
+========================================= */
+
+.angry-theme .window-header {
+  background: linear-gradient(180deg, #ff4040 0%, #a00000 100%) !important;
+  animation: angryPulse 2s ease-in-out infinite;
+}
+
+@keyframes angryPulse {
+  0%   { background-color: rgba(255, 0, 0, 0.05); }
+  50%  { background-color: rgba(255, 0, 0, 0.15); }
+  100% { background-color: rgba(255, 0, 0, 0.05); }
+}
+
+.blackout {
+  background: #000;
+  transition: background 2s ease;
+}
+
+
+/* =========================================
+   DIRT / CLEANUP GAME ELEMENTS
+========================================= */
+
+.dirtSpot {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 240ms ease, transform 240ms ease;
+  pointer-events: auto;
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.4));
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+
+.dirtSpot.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* =========================================
+   RESTART / SLEEP / BSOD OVERLAYS
+========================================= */
+
+#sleepOverlay,
+#restartOverlay,
+#bluescreenOverlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  z-index: 999999;
+}
+
+.bsod-content {
+  color: #00a;
+  font-family: "Consolas", monospace;
+  font-size: 14px;
+  white-space: pre;
+}
+
+
+/* =========================================
+   STATUS WINDOW TABLE 
+========================================= */
+
+#statusTable td:first-child {
+  font-weight: bold;
+  padding-right: 6px;
+}

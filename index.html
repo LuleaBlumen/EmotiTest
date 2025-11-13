@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>EmotiOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================================================== -->
+  <!-- DESKTOP -->
+  <!-- ===================================================== -->
+  <div id="desktop">
+
+    <!-- Emoti-Avatar -->
+    <div id="emotiFace" data-emotion="Neutral"></div>
+
+    <!-- Desktop Icons -->
+    <div id="desktopIcons">
+
+      <div class="desktop-icon" data-window="internet">
+        <div class="icon"></div>
+        <div>Internet</div>
+      </div>
+
+      <div class="desktop-icon" data-window="status">
+        <div class="icon"></div>
+        <div>Status</div>
+      </div>
+
+      <div class="desktop-icon" data-window="arcade">
+        <div class="icon"></div>
+        <div>Arcade</div>
+      </div>
+
+      <div class="desktop-icon" data-window="cleanup">
+        <div class="icon"></div>
+        <div>Cleanup</div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- TASKBAR -->
+  <!-- ===================================================== -->
+  <div id="taskbar">
+    <button id="startButton">Start</button>
+
+    <div id="taskButtons">
+      <button id="sleepBtnMenu">Sleep</button>
+      <button id="restartBtnMenu">Restart</button>
+      <button id="shutdownBtnMenu">Shutdown</button>
+      <button id="updateBtn">Update</button>
+    </div>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- STARTMENÜ -->
+  <!-- ===================================================== -->
+  <div id="startMenu" class="menu">
+    <div data-open="internet">🌐 Internet</div>
+    <div data-open="status">📊 Status</div>
+    <div data-open="arcade">🎮 Arcade</div>
+    <div data-open="cleanup">🧹 Aufräumen</div>
+    <hr>
+    <div data-power="sleep">😴 Schlafmodus</div>
+    <div data-power="restart">🔄 Neustart</div>
+    <div data-power="shutdown">⛔ Ausschalten</div>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- KONTEXTMENÜ (Rechtsklick) -->
+  <!-- ===================================================== -->
+  <div id="contextMenu" class="menu">
+    <div data-open="internet">Internet öffnen</div>
+    <div data-open="arcade">Arcade starten</div>
+    <div data-open="cleanup">Aufräumen</div>
+    <hr>
+    <div data-power="shutdown">Ausschalten</div>
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- TYPED TEXT (für Emoti) -->
+  <!-- ===================================================== -->
+  <div id="typedText" class="typed-output"></div>
+
+
+  <!-- ===================================================== -->
+  <!-- SCRIPTS – REIHENFOLGE WICHTIG -->
+  <!-- ===================================================== -->
+
+  <!-- Utils -->
+  <script src="utils/constants.js"></script>
+  <script src="utils/helpers.js"></script>
+
+  <!-- Core (KI) -->
+  <script src="core/humorMeter.js"></script>
+  <script src="core/emotionEngine.js"></script>
+  <script src="core/careSystem.js"></script>
+  <script src="core/talkSystem.js"></script>
+  <script src="core/bluescreen.js"></script>
+  <script src="core/powerSystem.js"></script>
+  <script src="core/interact.js"></script>
+  <script src="core/updateSystem.js"></script>
+
+  <!-- UI -->
+  <script src="ui/windows.js"></script>
+  <script src="ui/dragSystem.js"></script>
+  <script src="ui/menu.js"></script>
+  <script src="ui/statusWindow.js"></script>
+  <script src="desktop.js"></script>
+
+  <!-- Personality + Global Script -->
+  <script src="personality.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
